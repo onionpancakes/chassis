@@ -463,6 +463,84 @@
     (is (= (c/html node) "1"))
     (is (= @counter 1))))
 
+(defn fn-once
+  [ret]
+  (let [counter (atom 0)]
+    (fn []
+      (if (> (swap! counter inc) 1)
+        (throw (IllegalStateException. "Invoked more than once.")))
+      ret)))
+
+(deftest test-html-attrs-fn-invoked-once
+  (doseq [id [nil ""]]
+    (is (= (c/html [:div {:id (fn-once id)}])
+           (c/html [:div {:id id}])))
+    (is (= (c/html [:div#foo {:id (fn-once id)}])
+           (c/html [:div#foo {:id id}])))
+    (is (= (c/html [:div.bar {:id (fn-once id)}])
+           (c/html [:div.bar {:id id}])))
+    (is (= (c/html [:div#foo.bar {:id (fn-once id)}])
+           (c/html [:div#foo.bar {:id id}]))))
+  (doseq [clazz [nil ""]]
+    (is (= (c/html [:div {:class (fn-once clazz)}])
+           (c/html [:div {:class clazz}])))
+    (is (= (c/html [:div#foo {:class (fn-once clazz)}])
+           (c/html [:div#foo {:class clazz}])))
+    (is (= (c/html [:div.bar {:class (fn-once clazz)}])
+           (c/html [:div.bar {:class clazz}])))
+    (is (= (c/html [:div#foo.bar {:class (fn-once clazz)}])
+           (c/html [:div#foo.bar {:class clazz}]))))
+  (doseq [other [nil ""]]
+    (is (= (c/html [:div {:foo (fn-once other)}])
+           (c/html [:div {:foo other}])))
+    (is (= (c/html [:div#foo {:foo (fn-once other)}])
+           (c/html [:div#foo {:foo other}])))
+    (is (= (c/html [:div.bar {:foo (fn-once other)}])
+           (c/html [:div.bar {:foo other}])))
+    (is (= (c/html [:div#foo.bar {:foo (fn-once other)}])
+           (c/html [:div#foo.bar {:foo other}]))))
+  (doseq [id    [nil ""]
+          clazz [nil ""]]
+    (is (= (c/html [:div {:id (fn-once id) :class (fn-once clazz)}])
+           (c/html [:div {:id id :class clazz}])))
+    (is (= (c/html [:div#foo {:id (fn-once id) :class (fn-once clazz)}])
+           (c/html [:div#foo {:id id :class clazz}])))
+    (is (= (c/html [:div.bar {:id (fn-once id) :class (fn-once clazz)}])
+           (c/html [:div.bar {:id id :class clazz}])))
+    (is (= (c/html [:div#foo.bar {:id (fn-once id) :class (fn-once clazz)}])
+           (c/html [:div#foo.bar {:id id :class clazz}]))))
+  (doseq [id    [nil ""]
+          other [nil ""]]
+    (is (= (c/html [:div {:id (fn-once id) :foo (fn-once other)}])
+           (c/html [:div {:id id :foo other}])))
+    (is (= (c/html [:div#foo {:id (fn-once id) :foo (fn-once other)}])
+           (c/html [:div#foo {:id id :foo other}])))
+    (is (= (c/html [:div.bar {:id (fn-once id) :foo (fn-once other)}])
+           (c/html [:div.bar {:id id :foo other}])))
+    (is (= (c/html [:div#foo.bar {:id (fn-once id) :foo (fn-once other)}])
+           (c/html [:div#foo.bar {:id id :foo other}]))))
+  (doseq [clazz [nil ""]
+          other [nil ""]]
+    (is (= (c/html [:div {:class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div {:class clazz :foo other}])))
+    (is (= (c/html [:div#foo {:class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div#foo {:class clazz :foo other}])))
+    (is (= (c/html [:div.bar {:class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div.bar {:class clazz :foo other}])))
+    (is (= (c/html [:div#foo.bar {:class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div#foo.bar {:class clazz :foo other}]))))
+  (doseq [id    [nil ""]
+          clazz [nil ""]
+          other [nil ""]]
+    (is (= (c/html [:div {:id (fn-once id) :class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div {:id id :class clazz :foo other}])))
+    (is (= (c/html [:div#foo {:id (fn-once id) :class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div#foo {:id id :class clazz :foo other}])))
+    (is (= (c/html [:div.bar {:id (fn-once id) :class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div.bar {:id id :class clazz :foo other}])))
+    (is (= (c/html [:div#foo.bar {:id (fn-once id) :class (fn-once clazz) :foo (fn-once other)}])
+           (c/html [:div#foo.bar {:id id :class clazz :foo other}])))))
+
 (defmethod c/resolve-alias ::Foo
   [_ attrs content]
   [:div.foo attrs content])

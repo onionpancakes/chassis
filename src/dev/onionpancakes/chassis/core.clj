@@ -409,7 +409,7 @@
         (append-to sb "<" tag-name " id=\"" head-id-frag "\" class=\"" head-class-frag "\">")
         (do
           (append-to sb "<" tag-name " id=\"" head-id-frag "\" class=\"" head-class-frag "\"")
-          (reduce-kv append-attribute-fragment-kv-except-id sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-id-class-attrs-id
@@ -438,7 +438,7 @@
         (append-to sb "<" tag-name " id=\"" head-id-frag "\" class=\"" head-class-frag "\">")
         (do
           (append-to sb "<" tag-name " id=\"" head-id-frag "\" class=\"" head-class-frag "\"")
-          (reduce-kv append-attribute-fragment-kv sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-class sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-id-class-attrs
@@ -472,7 +472,7 @@
         (append-to sb "<" tag-name " id=\"" head-id-frag "\">")
         (do
           (append-to sb "<" tag-name " id=\"" head-id-frag "\"")
-          (reduce-kv append-attribute-fragment-kv-except-id sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-id-attrs-id
@@ -499,7 +499,7 @@
         (append-to sb "<" tag-name " id=\"" head-id-frag "\">")
         (do
           (append-to sb "<" tag-name " id=\"" head-id-frag "\"")
-          (reduce-kv append-attribute-fragment-kv sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-class sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-id-attrs
@@ -532,20 +532,20 @@
           (append-to sb "<" tag-name " id=\"" attr-id-frag "\" class=\"" head-class-frag "\">")
           (do
             (append-to sb "<" tag-name " id=\"" attr-id-frag "\" class=\"" head-class-frag "\"")
-            (reduce-kv append-attribute-fragment-kv-except-id sb attrs)
+            (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
             (append-to sb ">"))))
       (if-some [attr-class-frag (attribute-value-fragment (.get attrs :class))]
         (if (== (.size attrs) 2)
           (append-to sb "<" tag-name " class=\"" head-class-frag " " attr-class-frag "\">")
           (do
             (append-to sb "<" tag-name " class=\"" head-class-frag " " attr-class-frag "\"")
-            (reduce-kv append-attribute-fragment-kv-except-class sb attrs)
+            (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
             (append-to sb ">")))
         (if (== (.size attrs) 2)
           (append-to sb "<" tag-name " class=\"" head-class-frag "\">")
           (do
             (append-to sb "<" tag-name " class=\"" head-class-frag "\"")
-            (reduce-kv append-attribute-fragment-kv sb attrs)
+            (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
             (append-to sb ">")))))))
 
 (defn append-opening-tag-with-class-attrs-id
@@ -562,7 +562,7 @@
         (append-to sb "<" tag-name " class=\"" head-class-frag "\">")
         (do
           (append-to sb "<" tag-name " class=\"" head-class-frag "\"")
-          (reduce-kv append-attribute-fragment-kv sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-id sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-class-attrs-class
@@ -579,7 +579,7 @@
         (append-to sb "<" tag-name " class=\"" head-class-frag "\">")
         (do
           (append-to sb "<" tag-name " class=\"" head-class-frag "\"")
-          (reduce-kv append-attribute-fragment-kv sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-class sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-class-attrs
@@ -611,20 +611,20 @@
         (append-to sb "<" tag-name " id=\"" attr-id-frag "\">")
         (do
           (append-to sb "<" tag-name " id=\"" attr-id-frag "\"")
-          (reduce-kv append-attribute-fragment-kv-except-id sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
           (append-to sb ">"))))
     (if-some [attr-class-frag (attribute-value-fragment (.get attrs :class))]
       (if (== (.size attrs) 2)
         (append-to sb "<" tag-name " class=\"" attr-class-frag "\">")
         (do
           (append-to sb "<" tag-name " class=\"" attr-class-frag "\"")
-          (reduce-kv append-attribute-fragment-kv-except-class sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
           (append-to sb ">")))
       (if (== (.size attrs) 2)
         (append-to sb "<" tag-name ">")
         (do
           (append-to sb "<" tag-name)
-          (reduce-kv append-attribute-fragment-kv sb attrs)
+          (reduce-kv append-attribute-fragment-kv-except-id-class sb attrs)
           (append-to sb ">"))))))
 
 (defn append-opening-tag-with-attrs-id
@@ -640,7 +640,7 @@
       (append-to sb "<" tag-name ">")
       (do
         (append-to sb "<" tag-name)
-        (reduce-kv append-attribute-fragment-kv sb attrs)
+        (reduce-kv append-attribute-fragment-kv-except-id sb attrs)
         (append-to sb ">")))))
 
 (defn append-opening-tag-with-attrs-class
@@ -656,7 +656,7 @@
       (append-to sb "<" tag-name ">")
       (do
         (append-to sb "<" tag-name)
-        (reduce-kv append-attribute-fragment-kv sb attrs)
+        (reduce-kv append-attribute-fragment-kv-except-class sb attrs)
         (append-to sb ">")))))
 
 (defn append-opening-tag-with-attrs
