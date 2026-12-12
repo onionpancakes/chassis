@@ -449,20 +449,6 @@
       (toString [_] "div"))                  "div"
     nil                                      ""))
 
-(deftest test-html-deref-node-derefed-once
-  (let [counter (atom 0)
-        node    (reify clojure.lang.IDeref
-                  (deref [this]
-                    (swap! counter inc)))]
-    (is (= (c/html node) "1"))
-    (is (= @counter 1))))
-
-(deftest test-html-fn-node-invoked-once
-  (let [counter (atom 0)
-        node    (fn [] (swap! counter inc))]
-    (is (= (c/html node) "1"))
-    (is (= @counter 1))))
-
 (defn fn-once
   [ret]
   (let [counter (atom 0)]
@@ -479,6 +465,12 @@
         (if (> (swap! counter inc) 1)
           (throw (IllegalStateException. "Derefed invoked more than once.")))
         ret))))
+
+(deftest test-html-node-invoked-once
+  (is (= (c/html [:div (fn-once 0)])
+         (c/html [:div 0])))
+  (is (= (c/html [:div (deref-once 0)])
+         (c/html [:div 0]))))
 
 (deftest test-html-attrs-invoked-once
   (doseq [id    [{} {:id nil} {:id "a"}]
