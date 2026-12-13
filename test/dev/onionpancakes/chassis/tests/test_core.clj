@@ -341,9 +341,13 @@
     [:div {:foo (delay "bar")}]         "<div foo=\"bar\"></div>"
     [:div {:foo (delay :bar)}]          "<div foo=\"bar\"></div>"
     [:div {:foo (delay (delay "bar"))}] "<div foo=\"bar\"></div>"
+    [:div {:foo (delay true)}]          "<div foo></div>"
+    [:div {:foo (delay false)}]         "<div></div>"
     [:div {:foo (fn [] "bar")}]         "<div foo=\"bar\"></div>"
     [:div {:foo (fn [] :bar)}]          "<div foo=\"bar\"></div>"
     [:div {:foo (fn [] (fn [] "bar"))}] "<div foo=\"bar\"></div>"
+    [:div {:foo (fn [] true)}]          "<div foo></div>"
+    [:div {:foo (fn [] false)}]         "<div></div>"
 
     ;; Escapes
     [:div#<>&']                      "<div id=\"&lt;&gt;&amp;&apos;\"></div>"

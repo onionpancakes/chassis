@@ -268,6 +268,12 @@
     (when this
       (append-to sb " " attr-name))
     sb)
+  clojure.lang.IDeref
+  (append-attribute-fragment-to [this sb attr-name]
+    (append-attribute-fragment-to (.deref this) sb attr-name))
+  clojure.lang.Fn
+  (append-attribute-fragment-to [this sb attr-name]
+    (append-attribute-fragment-to (this) sb attr-name))
   Object
   (append-attribute-fragment-to [this sb attr-name]
     (when-some [val-frag (attribute-value-fragment this)]
