@@ -225,7 +225,7 @@
        (append ^CharSequence i))))
 
 (def append-to
-  "Fascade to function used for fragment appends. By default, it is set to
+  "Facade to function used for fragment appends. By default, it is set to
   append-to-appendable. Alter this var to change the appendable target type."
   append-to-appendable)
 
@@ -252,7 +252,7 @@
    (escape-attribute-value* (apply str x more))))
 
 (def escape-attribute-value-fragment
-  "Fascade to the function used for escaping attribute value fragments.
+  "Facade to the function used for escaping attribute value fragments.
   By default, it is set to escape-attribute-value*. Alter this var to
   change the behavior of escaping attribute value fragments."
   escape-attribute-value*)
@@ -857,7 +857,7 @@
    (escape-text* (apply str x more))))
 
 (def escape-text-fragment
-  "Fascade to the function used for escaping text fragments.
+  "Facade to the function used for escaping text fragments.
   By default, it is set to escape-text*. Alter this var to
   change the behavior of escaping text fragments."
   escape-text*)
