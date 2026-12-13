@@ -463,7 +463,7 @@
     (reify clojure.lang.IDeref
       (deref [this]
         (if (> (swap! counter inc) 1)
-          (throw (IllegalStateException. "Derefed invoked more than once.")))
+          (throw (IllegalStateException. "Deref invoked more than once.")))
         ret))))
 
 (deftest test-html-node-invoked-once
