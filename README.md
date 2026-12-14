@@ -2,11 +2,11 @@
 
 Fast HTML5 templating in Clojure.
 
-Renders [Hiccup](https://github.com/weavejester/hiccup/) style HTML vectors, featuring:
+Renders [Hiccup](https://github.com/weavejester/hiccup/)-style HTML vectors, featuring:
 
 * Highly optimized runtime serialization without macros. See [Performance](#performance).
 * Optional compiling macro for even more performance. See [Compiling Elements](#compiling-elements).
-* User definable custom elements. See [Alias Elements](#alias-elements).
+* User-definable custom elements. See [Alias Elements](#alias-elements).
 
 # Release
 
@@ -50,8 +50,8 @@ dev.onionpancakes/chassis {:git/url "https://github.com/onionpancakes/chassis"
      [:title "My Blog"]]
     [:body
      [:h1 "My Blog"]
-      (for [p (:posts data)]
-        (my-post p))]]])
+     (for [p (:posts data)]
+       (my-post p))]]])
 
 (let [data {:posts [{:id "1" :title "foo" :content "bar"}]}]
   (c/html (my-blog data)))
@@ -68,22 +68,22 @@ dev.onionpancakes/chassis {:git/url "https://github.com/onionpancakes/chassis"
 (defn my-post-compiled
   [post]
   (cc/compile
-    [:div {:id (:id post)}
-     [:h2.title (:title post)]
-     [:p.content (:content post)]]))
+   [:div {:id (:id post)}
+    [:h2.title (:title post)]
+    [:p.content (:content post)]]))
 
 (defn my-blog-compiled
   [data]
   (cc/compile
-    [c/doctype-html5
-     [:html
-      [:head
-       [:link {:href "/css/styles.css" :rel "stylesheet"}]
-       [:title "My Blog"]]
-      [:body
-       [:h1 "My Blog"]
-        (for [p (:posts data)]
-          (my-post-compiled p))]]]))
+   [c/doctype-html5
+    [:html
+     [:head
+      [:link {:href "/css/styles.css" :rel "stylesheet"}]
+      [:title "My Blog"]]
+     [:body
+      [:h1 "My Blog"]
+      (for [p (:posts data)]
+        (my-post-compiled p))]]]))
 
 (let [data {:posts [{:id "1" :title "foo" :content "bar"}]}]
   (c/html (my-blog-compiled data)))
@@ -101,7 +101,7 @@ Require the namespace.
 
 ## Elements
 
-Use `c/html` function to generate HTML strings from vectors.
+Use `c/html` to generate HTML strings from vectors.
 
 Vectors with **global keywords** in the head position are treated as normal HTML elements. The keyword's name is used as the element's tag name.
 
@@ -127,7 +127,7 @@ Strings are also accepted as attribute keys but are discouraged. Use them when k
 ;; "<div id=\"my-id\">foo</div>"
 ```
 
-The remaining items after the tag and attribute are treated as the element's content. They may be of any type, including other elements. Sequences, eductions, and [non-element vectors](#non-element-vectors) are logically flattened with the rest of the content.
+The remaining items after the tag and attributes are treated as the element's content. They may be of any type, including other elements. Sequences, eductions, and [non-element vectors](#non-element-vectors) are logically flattened with the rest of the content.
 
 ```clojure
 (c/html [:div {:id "my-id"}
@@ -148,7 +148,7 @@ Like Hiccup, id and class attributes can be specified along with the tag name us
 ;; "<div id=\"my-id\" class=\"my-class\">foo</div>"
 ```
 
-Multiple `.` classes concatenates as spaced string.
+Multiple `.` classes concatenate as a spaced string.
 
 ```clojure
 (c/html [:div.my-class-1.my-class-2 "foo"])
@@ -156,7 +156,7 @@ Multiple `.` classes concatenates as spaced string.
 ;; "<div class=\"my-class-1 my-class-2\">foo</div>"
 ```
 
-Classes from `.` concatenates with classes from `:class` attribute key.
+Classes from `.` concatenate with classes from the `:class` attribute key.
 
 ```clojure
 (c/html [:div.my-class-1 {:class "my-class-2"} "foo"])
@@ -164,7 +164,7 @@ Classes from `.` concatenates with classes from `:class` attribute key.
 ;; "<div class=\"my-class-1 my-class-2\">foo</div>"
 ```
 
-Only the first `#` determines the id. Extra `#` are uninterpreted.
+Only the first `#` determines the id. Extra `#` characters are uninterpreted.
 
 ```clojure
 (c/html [:div## "foo"])
@@ -250,7 +250,7 @@ Attribute collections and maps arbitrarily nest.
 
 Avoid intermediate allocation by writing directly to [`java.lang.Appendable`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Appendable.html) using the `c/write-html` function.
 
-However, it may be faster to generate a HTML string with `c/html` and writing the string out. Performance testing is advised.
+However, it may be faster to generate an HTML string with `c/html` and write the string out. Performance testing is advised.
 
 ```clojure
 (with-open [wtr (java.io.PrintWriter. "index.html")]
@@ -279,8 +279,7 @@ Escaping can be disabled locally by wrapping values with `c/raw`.
 ;; "<div><p>foo</p></div>"
 ```
 
-Escaping can be disabled globally by altering vars. Change `c/escape-text-fragment` and `c/escape-attribute-value-fragment` to
-`identity` function to allow fragment values to pass through unescaped.
+Escaping can be disabled globally by altering vars. Change `c/escape-text-fragment` and `c/escape-attribute-value-fragment` to `identity` to allow fragment values to pass through unescaped.
 
 Then use `c/escape` to escape locally.
 
@@ -342,7 +341,7 @@ Only **global keywords** and **strings** are interpreted as attribute keys. Ever
 
 ## Alias Elements
 
-Alias elements are user-defined custom elements which resolve into other html values through the `c/resolve-alias` multimethod. To define an alias element, extend `c/resolve-alias` multimethod on a **namespaced keyword** and return the resolved result. The multimethod `c/resolve-alias` accepts three arguments:
+Alias elements are user-defined custom elements which resolve into other HTML values through the `c/resolve-alias` multimethod. To define an alias element, extend the `c/resolve-alias` multimethod on a **namespaced keyword** and return the resolved result. The multimethod `c/resolve-alias` accepts three arguments:
 
 1. Tag keyword, used for the dispatch.
 2. Attributes map, or nil if the attributes map is absent.
@@ -355,7 +354,7 @@ When implementing aliases, consider the following:
 * The content vector has metadata `{::c/content true}` to avoid being interpreted as an element.
 
 ```clojure
-;; Capitalized name optional, just to make it distinctive.
+;; Capitalized name is optional, just to make it distinctive.
 (defmethod c/resolve-alias ::Layout
   [_ {::keys [title] :as attrs} content]
   [:div.layout attrs ; Inherit attributes from alias
@@ -371,9 +370,9 @@ When implementing aliases, consider the following:
 
 ## Stateful Values
 
-Values of `clojure.lang.IDeref` and `clojure.lang.Fn` are dereferenced at serialization. Functions are invoked on their zero argument arity.
+Values of `clojure.lang.IDeref` and `clojure.lang.Fn` are dereferenced at serialization. Functions are invoked on their zero-argument arity.
 
-whether or not this is a good idea is left to the user.
+Whether or not this is a good idea is left to the user.
 
 ```clojure
 (defn current-year []
@@ -391,7 +390,7 @@ whether or not this is a good idea is left to the user.
 ;; "<div foo=\"delayed\"></div>"
 ```
 
-They can even deference into other elements.
+They can even dereference into other elements.
 
 ```clojure
 (defn get-children []
@@ -404,7 +403,7 @@ They can even deference into other elements.
 
 ## Token and HTML Serializers
 
-Use `c/token-serializer` and `c/html-serializer` to access individual tokens and fragment instances. The underlying type implements `clojure.lang.IReduceInit` and is intended to be used in a reduce.
+Use `c/token-serializer` and `c/html-serializer` to access individual tokens and fragment instances. The underlying type implements `clojure.lang.IReduceInit` and is intended to be used with reduce or a reducing function.
 
 ```clojure
 (->> (c/token-serializer [:div "foo"])
@@ -469,8 +468,8 @@ Place a `cc/compile` wherever speed is needed! Then call `c/html` like normal to
 (defmethod c/resolve-alias ::MyElement
   [_ attrs content]
   (cc/compile
-    [:div
-     [:p attrs content]]))
+   [:div
+    [:p attrs content]]))
 
 ;; In fn args
 (fn-element (cc/compile [:p "some content"]))
@@ -488,7 +487,7 @@ Chassis provides compiling macros `cc/compile` and `cc/compile*`. They take **on
 ```clojure
 (defn my-element []
   (cc/compile
-    [:div [:p "foobar"]]))
+   [:div [:p "foobar"]]))
 
 (c/html (my-element))
 
@@ -505,12 +504,12 @@ Compiling **flattens** and **compacts** the HTML tree, making subsequent calls t
 
 (let [body (identity "some-dynamic-content")]
   (pprint
-    (macroexpand-1
-      '(cc/compile
-        [:div.deeply
-          [:div.nested
-            [:div.thing
-              [:p "before" body "after"]]]]))))
+   (macroexpand-1
+    '(cc/compile
+      [:div.deeply
+       [:div.nested
+        [:div.thing
+         [:p "before" body "after"]]]]))))
 
 ;; Results in:
 [#object[dev.onionpancakes.chassis.core.RawString 0x66fd28ce "<div class=\"deeply\"><div class=\"nested\"><div class=\"thing\"><p>before"]
@@ -568,8 +567,9 @@ Ambiguous objects in the second position force the compiler to emit checks which
 
 ```clojure
 (let [data {:body "foo"}]
-  (pprint (clojure.walk/macroexpand-all
-     ;; Compiler can't see what (:body data) returns.
+  (pprint
+   (clojure.walk/macroexpand-all
+    ;; Compiler can't see what (:body data) returns.
     '(cc/compile [:div (:body data)]))))
 
 ;; Results in:
@@ -590,11 +590,12 @@ Ambiguous objects in the second position force the compiler to emit checks which
 
 ### Resolving Ambiguity - Force Attributes Absence
 
-Use `nil` in second position to force compile the element without attributes.
+Use `nil` in the second position to force-compile the element without attributes.
 
 ```clojure
 (let [data {:body "foo"}]
-  (pprint (macroexpand-1
+  (pprint
+   (macroexpand-1
     '(cc/compile [:div nil (:body data)]))))
 
 ;; Results in:
@@ -605,12 +606,13 @@ Use `nil` in second position to force compile the element without attributes.
 
 ### Resolving Ambiguity - Force Attributes Presence
 
-Type hint the second position with either `java.util.Map` or `clojure.lang.IPersistentMap` to force compile elements with attributes.
+Type hint the second position with either `java.util.Map` or `clojure.lang.IPersistentMap` to force-compile elements with attributes.
 
 ```clojure
 (let [data {:attrs {:foo "bar"}
             :body  "foo"}]
-  (pprint (macroexpand-1
+  (pprint
+   (macroexpand-1
     '(cc/compile [:div ^java.util.Map (:attrs data) (:body data)]))))
 
 ;; Results in:
@@ -625,7 +627,7 @@ Type hint the second position with either `java.util.Map` or `clojure.lang.IPers
 ```
 
 Type hinting the argument or binding also works.
-* Note: It doesn't show up correctly in a `macroexpand`, but it does works normally. This is because `cc/compile` examines the type hints from macro implied arg `&env`, and `macroexpand` for some reason doesn't capture `&env`.
+* Note: It doesn't show up correctly in a `macroexpand`, but it does work normally. This is because `cc/compile` examines the type hints from the macro's implied `&env` argument, and `macroexpand` for some reason doesn't capture `&env`.
 
 ```clojure
 (defmethod c/resolve-alias ::CompileWithAttrs
@@ -638,7 +640,7 @@ Type hinting the argument or binding also works.
 
 ### Vetted Attributes Core Functions
 
-Certain functions in `clojure.core` which returns maps are considered as attributes when called in the second position. Type hinting these invocations is not necessary. They include:
+Certain functions in `clojure.core` which return maps are considered attributes when called in the second position. Type hinting these invocations is not necessary. They include:
 
 * `array-map`
 * `hash-map`
@@ -656,8 +658,8 @@ Certain functions in `clojure.core` which returns maps are considered as attribu
 (defmethod c/resolve-alias ::AliasWithAttrsMerge
   [_ attrs content]
   (cc/compile
-    [:div (merge {:foo "bar"} attrs)
-      content]))
+   [:div (merge {:foo "bar"} attrs)
+    content]))
 ```
 
 ### Warn on Ambiguous Attributes
@@ -670,7 +672,7 @@ Call `(cc/unset-warn-on-ambig-attrs!)` to disable.
 
 ### Function Calls
 
-Functions calls, and generally any list values, block compilation traversal. Call `cc/compile` again to compile forms within. However, the interruption to compaction is unavoidable.
+Function calls, and generally any list values, block compilation traversal. Call `cc/compile` again to compile forms within. However, the interruption to compaction is unavoidable.
 
 ```clojure
 (defn comp-blocked []
@@ -744,9 +746,9 @@ Macros are expanded during compilation. Like function calls, those which expand 
      (cc/compile [:li i]))]))
 ```
 
-Macros which expand into non-lists can participate in compilation. Therefore, it is possible to use macros to abstract element components in a compile friendly way.
+Macros which expand into non-lists can participate in compilation. Therefore, it is possible to use macros to abstract element components in a compile-friendly way.
 
-whether or not this is a good idea is left to the user.
+Whether or not this is a good idea is left to the user.
 
 ```clojure
 (defmacro NonBlockingElement
@@ -759,7 +761,7 @@ whether or not this is a good idea is left to the user.
 #object[dev.onionpancakes.chassis.core.RawString 0x31b2d0a8 "<div><p>not-blocked</p></div>"]
 ```
 
-## Global Vars with Constant Values are Inlined
+## Global Vars with Constant Values Are Inlined
 
 Global vars with constant values are inlined during compilation. Constant types include `String`, `Long`, `IPersistentCollection` of constants, and `RawString` such as `c/doctype-html5` and `c/nbsp`. Use `cc/constant?` to check if values are constants.
 
@@ -772,14 +774,14 @@ Global vars with constant values are inlined during compilation. Constant types 
 #object[dev.onionpancakes.chassis.core.RawString 0x7fb21735 "<div>foo&nbsp;bar</div>"]
 ```
 
-When working with dynamic and redefable vars, tag their metadata with `{:dynamic true}` or `{:redef true}`. Vars with those tags will not have their values inlined.
+When working with dynamic and redef-able vars, tag their metadata with `{:dynamic true}` or `{:redef true}`. Vars with those tags will not have their values inlined.
 
 ```clojure
 (def ^:redef redef-value "foo")
 
 (defn redef-element []
   (cc/compile
-    [:div nil redef-value]))
+   [:div nil redef-value]))
 
 (with-redefs [redef-value "bar"]
   (c/html (redef-element)))
@@ -808,7 +810,7 @@ Runtime compilation is similar to generating HTML with `c/html` but with key dif
 
 (def static-page
   (cc/compile-node
-    [::CurrentTime]))
+   [::CurrentTime]))
 
 ;; Results in:
 [#object[dev.onionpancakes.chassis.core.RawString 0x7a702aaf "<p>Current time is: "]
@@ -826,7 +828,7 @@ Runtime compilation is similar to generating HTML with `c/html` but with key dif
 
 At this time, benchmarks show Chassis to be 2x faster (and often more!) when compared to other Clojure HTML templating libraries on equivalent benchmark examples.
 
-See bench results in the resource folder.
+See bench results in the resources folder.
 
 ```clojure
 $ clj -M:dev
