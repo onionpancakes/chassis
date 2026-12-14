@@ -1,42 +1,40 @@
 Hiccup
 -------------------------------------
-Evaluation count : 107880 in 60 samples of 1798 calls.
-             Execution time mean : 557.444196 µs
-    Execution time std-deviation : 3.603988 µs
-   Execution time lower quantile : 555.091005 µs ( 2.5%)
-   Execution time upper quantile : 560.075328 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 112140 in 60 samples of 1869 calls.
+             Execution time mean : 537.251232 µs
+    Execution time std-deviation : 4.186245 µs
+   Execution time lower quantile : 533.752924 µs ( 2.5%)
+   Execution time upper quantile : 541.526623 µs (97.5%)
+                   Overhead used : 8.801702 ns
+
+Found 1 outliers in 60 samples (1.6667 %)
+	low-severe	 1 (1.6667 %)
+ Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
+
+Hiccup Compiled
+-------------------------------------
+Evaluation count : 108720 in 60 samples of 1812 calls.
+             Execution time mean : 554.740535 µs
+    Execution time std-deviation : 2.701365 µs
+   Execution time lower quantile : 551.802196 µs ( 2.5%)
+   Execution time upper quantile : 559.803354 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
 Found 2 outliers in 60 samples (3.3333 %)
 	low-severe	 1 (1.6667 %)
 	low-mild	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 
-Hiccup Compiled
--------------------------------------
-Evaluation count : 108180 in 60 samples of 1803 calls.
-             Execution time mean : 554.989566 µs
-    Execution time std-deviation : 2.682181 µs
-   Execution time lower quantile : 552.893340 µs ( 2.5%)
-   Execution time upper quantile : 557.943616 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Found 4 outliers in 60 samples (6.6667 %)
-	low-severe	 3 (5.0000 %)
-	low-mild	 1 (1.6667 %)
- Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
-
 Hiccup Compiled Unambig
 -------------------------------------
-Evaluation count : 255900 in 60 samples of 4265 calls.
-             Execution time mean : 234.499416 µs
-    Execution time std-deviation : 836.890150 ns
-   Execution time lower quantile : 233.736127 µs ( 2.5%)
-   Execution time upper quantile : 235.577605 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 262380 in 60 samples of 4373 calls.
+             Execution time mean : 228.247245 µs
+    Execution time std-deviation : 1.802758 µs
+   Execution time lower quantile : 226.710745 µs ( 2.5%)
+   Execution time upper quantile : 230.236544 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
-Found 3 outliers in 60 samples (5.0000 %)
-	low-severe	 2 (3.3333 %)
-	low-mild	 1 (1.6667 %)
+Found 1 outliers in 60 samples (1.6667 %)
+	low-severe	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 

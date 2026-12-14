@@ -1,77 +1,75 @@
 Chassis
 -------------------------------------
-Evaluation count : 1015440 in 60 samples of 16924 calls.
-             Execution time mean : 58.969514 µs
-    Execution time std-deviation : 212.546442 ns
-   Execution time lower quantile : 58.722638 µs ( 2.5%)
-   Execution time upper quantile : 59.402016 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 982380 in 60 samples of 16373 calls.
+             Execution time mean : 61.164124 µs
+    Execution time std-deviation : 276.975911 ns
+   Execution time lower quantile : 60.788043 µs ( 2.5%)
+   Execution time upper quantile : 61.637879 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
-Found 2 outliers in 60 samples (3.3333 %)
+Found 1 outliers in 60 samples (1.6667 %)
 	low-severe	 1 (1.6667 %)
-	low-mild	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 
 Chassis Compiled
 -------------------------------------
-Evaluation count : 1863840 in 60 samples of 31064 calls.
-             Execution time mean : 32.228148 µs
-    Execution time std-deviation : 103.046860 ns
-   Execution time lower quantile : 32.099355 µs ( 2.5%)
-   Execution time upper quantile : 32.356424 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 1758480 in 60 samples of 29308 calls.
+             Execution time mean : 34.066099 µs
+    Execution time std-deviation : 142.062654 ns
+   Execution time lower quantile : 33.831022 µs ( 2.5%)
+   Execution time upper quantile : 34.298314 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
-Found 2 outliers in 60 samples (3.3333 %)
+Found 1 outliers in 60 samples (1.6667 %)
 	low-severe	 1 (1.6667 %)
-	low-mild	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 
 Chassis Compiled Unambig
 -------------------------------------
-Evaluation count : 2233800 in 60 samples of 37230 calls.
-             Execution time mean : 26.893823 µs
-    Execution time std-deviation : 92.125594 ns
-   Execution time lower quantile : 26.808953 µs ( 2.5%)
-   Execution time upper quantile : 26.972671 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Found 1 outliers in 60 samples (1.6667 %)
-	low-severe	 1 (1.6667 %)
- Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
-
-Chassis Alias
--------------------------------------
-Evaluation count : 784320 in 60 samples of 13072 calls.
-             Execution time mean : 76.596993 µs
-    Execution time std-deviation : 374.536877 ns
-   Execution time lower quantile : 76.220878 µs ( 2.5%)
-   Execution time upper quantile : 77.014246 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Found 1 outliers in 60 samples (1.6667 %)
-	low-severe	 1 (1.6667 %)
- Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
-
-Chassis Alias Compiled
--------------------------------------
-Evaluation count : 1612500 in 60 samples of 26875 calls.
-             Execution time mean : 37.390480 µs
-    Execution time std-deviation : 79.937911 ns
-   Execution time lower quantile : 37.240899 µs ( 2.5%)
-   Execution time upper quantile : 37.550133 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Chassis Alias Compiled Unambig
--------------------------------------
-Evaluation count : 1833480 in 60 samples of 30558 calls.
-             Execution time mean : 32.854940 µs
-    Execution time std-deviation : 104.225939 ns
-   Execution time lower quantile : 32.752025 µs ( 2.5%)
-   Execution time upper quantile : 33.018568 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 2045700 in 60 samples of 34095 calls.
+             Execution time mean : 29.376739 µs
+    Execution time std-deviation : 150.100831 ns
+   Execution time lower quantile : 29.206899 µs ( 2.5%)
+   Execution time upper quantile : 29.579611 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
 Found 2 outliers in 60 samples (3.3333 %)
 	low-severe	 1 (1.6667 %)
 	low-mild	 1 (1.6667 %)
+ Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
+
+Chassis Alias
+-------------------------------------
+Evaluation count : 728700 in 60 samples of 12145 calls.
+             Execution time mean : 82.555448 µs
+    Execution time std-deviation : 392.343170 ns
+   Execution time lower quantile : 82.052356 µs ( 2.5%)
+   Execution time upper quantile : 83.394225 µs (97.5%)
+                   Overhead used : 8.801702 ns
+
+Found 2 outliers in 60 samples (3.3333 %)
+	low-severe	 2 (3.3333 %)
+ Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
+
+Chassis Alias Compiled
+-------------------------------------
+Evaluation count : 1472940 in 60 samples of 24549 calls.
+             Execution time mean : 40.872560 µs
+    Execution time std-deviation : 141.382539 ns
+   Execution time lower quantile : 40.609774 µs ( 2.5%)
+   Execution time upper quantile : 41.135039 µs (97.5%)
+                   Overhead used : 8.801702 ns
+
+Chassis Alias Compiled Unambig
+-------------------------------------
+Evaluation count : 1692720 in 60 samples of 28212 calls.
+             Execution time mean : 35.313929 µs
+    Execution time std-deviation : 175.368270 ns
+   Execution time lower quantile : 35.100013 µs ( 2.5%)
+   Execution time upper quantile : 35.668536 µs (97.5%)
+                   Overhead used : 8.801702 ns
+
+Found 1 outliers in 60 samples (1.6667 %)
+	low-severe	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 

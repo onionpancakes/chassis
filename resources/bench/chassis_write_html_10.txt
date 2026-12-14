@@ -1,25 +1,20 @@
 Chassis PrintWriter
 -------------------------------------
-Evaluation count : 679440 in 60 samples of 11324 calls.
-             Execution time mean : 88.154718 µs
-    Execution time std-deviation : 301.222369 ns
-   Execution time lower quantile : 87.783977 µs ( 2.5%)
-   Execution time upper quantile : 88.699353 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Found 3 outliers in 60 samples (5.0000 %)
-	low-severe	 2 (3.3333 %)
-	low-mild	 1 (1.6667 %)
- Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
+Evaluation count : 720300 in 60 samples of 12005 calls.
+             Execution time mean : 84.167530 µs
+    Execution time std-deviation : 323.132055 ns
+   Execution time lower quantile : 83.688664 µs ( 2.5%)
+   Execution time upper quantile : 84.859435 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
 Chassis PrintWriter Compiled Unambig
 -------------------------------------
-Evaluation count : 1454700 in 60 samples of 24245 calls.
-             Execution time mean : 41.426668 µs
-    Execution time std-deviation : 151.835198 ns
-   Execution time lower quantile : 41.309592 µs ( 2.5%)
-   Execution time upper quantile : 41.547835 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 1473000 in 60 samples of 24550 calls.
+             Execution time mean : 40.962554 µs
+    Execution time std-deviation : 202.731693 ns
+   Execution time lower quantile : 40.717813 µs ( 2.5%)
+   Execution time upper quantile : 41.303907 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
 Found 1 outliers in 60 samples (1.6667 %)
 	low-severe	 1 (1.6667 %)
@@ -27,12 +22,12 @@ Found 1 outliers in 60 samples (1.6667 %)
 
 Chassis PrintStream
 -------------------------------------
-Evaluation count : 330840 in 60 samples of 5514 calls.
-             Execution time mean : 182.968444 µs
-    Execution time std-deviation : 607.124858 ns
-   Execution time lower quantile : 182.309770 µs ( 2.5%)
-   Execution time upper quantile : 183.577932 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 375420 in 60 samples of 6257 calls.
+             Execution time mean : 160.860541 µs
+    Execution time std-deviation : 744.754519 ns
+   Execution time lower quantile : 160.004471 µs ( 2.5%)
+   Execution time upper quantile : 162.528240 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
 Found 1 outliers in 60 samples (1.6667 %)
 	low-severe	 1 (1.6667 %)
@@ -40,70 +35,63 @@ Found 1 outliers in 60 samples (1.6667 %)
 
 Chassis PrintStream Compiled Unambig
 -------------------------------------
-Evaluation count : 756240 in 60 samples of 12604 calls.
-             Execution time mean : 79.411485 µs
-    Execution time std-deviation : 364.561365 ns
-   Execution time lower quantile : 79.064063 µs ( 2.5%)
-   Execution time upper quantile : 79.972589 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 850560 in 60 samples of 14176 calls.
+             Execution time mean : 70.623804 µs
+    Execution time std-deviation : 320.267197 ns
+   Execution time lower quantile : 70.215971 µs ( 2.5%)
+   Execution time upper quantile : 71.257496 µs (97.5%)
+                   Overhead used : 8.801702 ns
+
+Found 1 outliers in 60 samples (1.6667 %)
+	low-severe	 1 (1.6667 %)
+ Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
+
+Chassis OutputStreamWriter
+-------------------------------------
+Evaluation count : 637380 in 60 samples of 10623 calls.
+             Execution time mean : 94.662197 µs
+    Execution time std-deviation : 433.590982 ns
+   Execution time lower quantile : 94.043341 µs ( 2.5%)
+   Execution time upper quantile : 95.563477 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
 Found 2 outliers in 60 samples (3.3333 %)
 	low-severe	 2 (3.3333 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 
-Chassis OutputStreamWriter
--------------------------------------
-Evaluation count : 636180 in 60 samples of 10603 calls.
-             Execution time mean : 94.547659 µs
-    Execution time std-deviation : 336.921216 ns
-   Execution time lower quantile : 94.273040 µs ( 2.5%)
-   Execution time upper quantile : 94.927388 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Found 2 outliers in 60 samples (3.3333 %)
-	low-severe	 1 (1.6667 %)
-	low-mild	 1 (1.6667 %)
- Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
-
 Chassis OutputStreamWriter Compiled Unambig
 -------------------------------------
-Evaluation count : 1380180 in 60 samples of 23003 calls.
-             Execution time mean : 43.553490 µs
-    Execution time std-deviation : 205.331401 ns
-   Execution time lower quantile : 43.348638 µs ( 2.5%)
-   Execution time upper quantile : 43.790264 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 1394040 in 60 samples of 23234 calls.
+             Execution time mean : 42.943791 µs
+    Execution time std-deviation : 257.724113 ns
+   Execution time lower quantile : 42.666227 µs ( 2.5%)
+   Execution time upper quantile : 43.425370 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
-Found 2 outliers in 60 samples (3.3333 %)
-	low-severe	 1 (1.6667 %)
-	low-mild	 1 (1.6667 %)
+Found 6 outliers in 60 samples (10.0000 %)
+	low-severe	 4 (6.6667 %)
+	low-mild	 2 (3.3333 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 
 Chassis OutputStreamWriter HTML String
 -------------------------------------
-Evaluation count : 892080 in 60 samples of 14868 calls.
-             Execution time mean : 67.434897 µs
-    Execution time std-deviation : 234.094260 ns
-   Execution time lower quantile : 67.176959 µs ( 2.5%)
-   Execution time upper quantile : 67.776288 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 867060 in 60 samples of 14451 calls.
+             Execution time mean : 69.433795 µs
+    Execution time std-deviation : 305.383341 ns
+   Execution time lower quantile : 69.051471 µs ( 2.5%)
+   Execution time upper quantile : 70.007118 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
-Found 2 outliers in 60 samples (3.3333 %)
+Found 1 outliers in 60 samples (1.6667 %)
 	low-severe	 1 (1.6667 %)
-	low-mild	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 
 Chassis OutputStreamWriter HTML String Compiled Unambig
 -------------------------------------
-Evaluation count : 1738980 in 60 samples of 28983 calls.
-             Execution time mean : 34.694245 µs
-    Execution time std-deviation : 164.835470 ns
-   Execution time lower quantile : 34.554101 µs ( 2.5%)
-   Execution time upper quantile : 34.863279 µs (97.5%)
-                   Overhead used : 8.799044 ns
-
-Found 2 outliers in 60 samples (3.3333 %)
-	low-severe	 1 (1.6667 %)
-	low-mild	 1 (1.6667 %)
- Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
+Evaluation count : 1632420 in 60 samples of 27207 calls.
+             Execution time mean : 37.044140 µs
+    Execution time std-deviation : 160.113421 ns
+   Execution time lower quantile : 36.767657 µs ( 2.5%)
+   Execution time upper quantile : 37.295903 µs (97.5%)
+                   Overhead used : 8.801702 ns
 

@@ -1,14 +1,13 @@
 Enlive Item HTML
 -------------------------------------
-Evaluation count : 126120 in 60 samples of 2102 calls.
-             Execution time mean : 475.531384 µs
-    Execution time std-deviation : 1.912530 µs
-   Execution time lower quantile : 473.915430 µs ( 2.5%)
-   Execution time upper quantile : 477.758415 µs (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 126540 in 60 samples of 2109 calls.
+             Execution time mean : 473.405640 µs
+    Execution time std-deviation : 2.002285 µs
+   Execution time lower quantile : 471.558549 µs ( 2.5%)
+   Execution time upper quantile : 475.374964 µs (97.5%)
+                   Overhead used : 8.801702 ns
 
-Found 6 outliers in 60 samples (10.0000 %)
-	low-severe	 5 (8.3333 %)
-	low-mild	 1 (1.6667 %)
+Found 1 outliers in 60 samples (1.6667 %)
+	low-severe	 1 (1.6667 %)
  Variance from outliers : 1.6389 % Variance is slightly inflated by outliers
 

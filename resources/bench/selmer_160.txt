@@ -1,11 +1,11 @@
 Selmer
 -------------------------------------
-Evaluation count : 48540 in 60 samples of 809 calls.
-             Execution time mean : 1.239900 ms
-    Execution time std-deviation : 4.898983 µs
-   Execution time lower quantile : 1.233798 ms ( 2.5%)
-   Execution time upper quantile : 1.248647 ms (97.5%)
-                   Overhead used : 8.799044 ns
+Evaluation count : 44820 in 60 samples of 747 calls.
+             Execution time mean : 1.347442 ms
+    Execution time std-deviation : 6.580032 µs
+   Execution time lower quantile : 1.339222 ms ( 2.5%)
+   Execution time upper quantile : 1.360473 ms (97.5%)
+                   Overhead used : 8.801702 ns
 
 Found 1 outliers in 60 samples (1.6667 %)
 	low-severe	 1 (1.6667 %)
