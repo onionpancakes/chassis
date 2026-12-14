@@ -229,7 +229,7 @@
   append-to-appendable. Alter this var to change the appendable target type."
   append-to-appendable)
 
-;; Attributes impl
+;; Escape
 
 (defn escape-attribute-value*
   "Escapes an attribute value string. Escapes &, <, >, \", and '."
@@ -256,6 +256,87 @@
   By default, it is set to escape-attribute-value*. Alter this var to
   change the behavior of escaping attribute value fragments."
   escape-attribute-value*)
+
+(defn escape-text*
+  "Escapes a text string. Escapes &, <, and >."
+  {:tag String}
+  [^String s]
+  (.. s
+      (replace "&" "&amp;")
+      (replace "<" "&lt;")
+      (replace ">" "&gt;")))
+
+(defn escape-text
+  "Escape as a text string. Escapes &, <, and >."
+  {:tag String}
+  ([] "")
+  ([x]
+   (escape-text* (str x)))
+  ([x & more]
+   (escape-text* (apply str x more))))
+
+(def escape-text-fragment
+  "Facade to the function used for escaping text fragments.
+  By default, it is set to escape-text*. Alter this var to
+  change the behavior of escaping text fragments."
+  escape-text*)
+
+(deftype EscapeString [value]
+  AttributeValueFragment
+  (attribute-value-fragment [_]
+    (escape-attribute-value* value))
+  Token
+  (append-fragment-to [_ sb]
+    (append-to sb (escape-text* value)))
+  (fragment [_]
+    (escape-text* value))
+  Object
+  (toString [_]
+    ;; Use the more comprehensive escape.
+    (escape-attribute-value* value)))
+
+(defn escape-string
+  "Wraps value as a string to escape."
+  ([] (EscapeString. ""))
+  ([value] (EscapeString. (str value)))
+  ([value & more] (apply str value more)))
+
+(def ^{:arglists (:arglists (meta #'escape-string))}
+  escape
+  "Wraps value as a string to escape.
+
+  Alias for escape-string."
+  escape-string)
+
+;; Raw string
+
+(deftype RawString [value]
+  AttributeValueFragment
+  (attribute-value-fragment [_] value)
+  Token
+  (append-fragment-to [_ sb]
+    (append-to sb value))
+  (fragment [_] value)
+  Object
+  (toString [this]
+    (fragment this)))
+
+(defn raw-string
+  "Wraps value as a string not to escape."
+  ([] (RawString. ""))
+  ([value]
+   (RawString. (str value)))
+  ([value & more]
+   (RawString. (apply str value more))))
+
+(def ^{:arglists (:arglists (meta #'raw-string))}
+  raw
+  "Wraps value as a string not to escape.
+
+  Alias for raw-string."
+  raw-string)
+
+;; Attributes impl
 
 (defn attribute-key?
   {:tag Boolean}
@@ -808,59 +889,7 @@
   (toString [this]
     (fragment this)))
 
-;; Raw string
-
-(deftype RawString [value]
-  AttributeValueFragment
-  (attribute-value-fragment [_] value)
-  Token
-  (append-fragment-to [_ sb]
-    (append-to sb value))
-  (fragment [_] value)
-  Object
-  (toString [this]
-    (fragment this)))
-
-(defn raw-string
-  "Wraps value as an unescaped string."
-  ([] (RawString. ""))
-  ([value]
-   (RawString. (str value)))
-  ([value & more]
-   (RawString. (apply str value more))))
-
-(def ^{:arglists (:arglists (meta #'raw-string))}
-  raw
-  "Wraps value as an unescaped string.
-
-  Alias for raw-string."
-  raw-string)
-
 ;; Token impl
-
-(defn escape-text*
-  "Escapes a text string. Escapes &, <, and >."
-  {:tag String}
-  [^String s]
-  (.. s
-      (replace "&" "&amp;")
-      (replace "<" "&lt;")
-      (replace ">" "&gt;")))
-
-(defn escape-text
-  "Escape as a text string. Escapes &, <, and >."
-  {:tag String}
-  ([] "")
-  ([x]
-   (escape-text* (str x)))
-  ([x & more]
-   (escape-text* (apply str x more))))
-
-(def escape-text-fragment
-  "Facade to the function used for escaping text fragments.
-  By default, it is set to escape-text*. Alter this var to
-  change the behavior of escaping text fragments."
-  escape-text*)
 
 (extend-protocol Token
   java.util.UUID

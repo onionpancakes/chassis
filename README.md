@@ -271,7 +271,7 @@ Text and attribute values are escaped by default.
 ;; "<div foo=\"&amp; &lt; &gt; &quot; &apos;\"></div>"
 ```
 
-Escaping can be disabled locally by wrapping string values with `c/raw`.
+Escaping can be disabled locally by wrapping values with `c/raw`.
 
 ```clojure
 (c/html [:div (c/raw "<p>foo</p>")])
@@ -282,7 +282,7 @@ Escaping can be disabled locally by wrapping string values with `c/raw`.
 Escaping can be disabled globally by altering vars. Change `c/escape-text-fragment` and `c/escape-attribute-value-fragment` to
 `identity` function to allow fragment values to pass through unescaped.
 
-Then use `c/escape-text` and `c/escape-attribute-value` to escape locally.
+Then use `c/escape` to escape locally.
 
 ```clojure
 (alter-var-root #'c/escape-text-fragment (constantly identity))
@@ -292,7 +292,7 @@ Then use `c/escape-text` and `c/escape-attribute-value` to escape locally.
 
 ;; "<div><p>foo</p></div>"
 
-(c/html [:div (c/escape-text "foo & bar")])
+(c/html [:div (c/escape "foo & bar")])
 
 ;; "<div>foo &amp; bar</div>"
 ```
