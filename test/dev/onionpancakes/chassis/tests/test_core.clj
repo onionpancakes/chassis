@@ -580,24 +580,14 @@
   (is (= (str (c/escape "< > & \" '")) "&lt; &gt; &amp; &quot; &apos;")))
 
 (deftest test-html-escape
-  (are [node s] (= (c/html node) s)
-    (c/escape)                             ""
-    (c/escape "< > & \" '")                "&lt; &gt; &amp; \" '"
-    (c/escape "< > & \" ', " "< > & \" '") "&lt; &gt; &amp; \" ', &lt; &gt; &amp; \" '"
-    [:div (c/escape "< > & \" '")]         "<div>&lt; &gt; &amp; \" '</div>"
-    [:div {:foo (c/escape "< > & \" '")}]  "<div foo=\"&lt; &gt; &amp; &quot; &apos;\"></div>"))
-
-(deftest test-html-escape-with-escape-disabled
-  (with-redefs [c/escape-text-fragment identity]
+  (with-redefs [c/escape-text-fragment            identity
+                c/escape-attribute-value-fragment identity]
     (are [node s] (= (c/html node) s)
-      "< > & \" '"                   "< > & \" '"
-      (c/escape "< > & \" '")        "&lt; &gt; &amp; \" '"
-      [:div "< > & \" '"]            "<div>< > & \" '</div>"
-      [:div (c/escape "< > & \" '")] "<div>&lt; &gt; &amp; \" '</div>"))
-  (with-redefs [c/escape-attribute-value-fragment identity]
-    (are [node s] (= (c/html node) s)
-      [:div {:foo "< > & \" '"}]            "<div foo=\"< > & \" '\"></div>"
-      [:div {:foo (c/escape "< > & \" '")}] "<div foo=\"&lt; &gt; &amp; &quot; &apos;\"></div>")))
+      (c/escape)                             ""
+      (c/escape "< > & \" '")                "&lt; &gt; &amp; \" '"
+      (c/escape "< > & \" ', " "< > & \" '") "&lt; &gt; &amp; \" ', &lt; &gt; &amp; \" '"
+      [:div (c/escape "< > & \" '")]         "<div>&lt; &gt; &amp; \" '</div>"
+      [:div {:foo (c/escape "< > & \" '")}]  "<div foo=\"&lt; &gt; &amp; &quot; &apos;\"></div>")))
 
 (deftest test-html-raw
   (are [node s] (= (c/html node) s)

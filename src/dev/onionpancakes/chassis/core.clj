@@ -298,8 +298,10 @@
 (defn escape-string
   "Wraps value as a string to escape."
   ([] (EscapeString. ""))
-  ([value] (EscapeString. (str value)))
-  ([value & more] (apply str value more)))
+  ([value]
+   (EscapeString. (str value)))
+  ([value & more]
+   (EscapeString. (apply str value more))))
 
 (def ^{:arglists (:arglists (meta #'escape-string))}
   escape
