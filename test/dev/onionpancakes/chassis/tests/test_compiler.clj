@@ -6,6 +6,12 @@
 (def example-constant
   "foobar")
 
+(def example-escape
+  (c/escape "foo & bar"))
+
+(def example-raw
+  (c/raw "foo & bar"))
+
 (def example-deref
   (delay "foobar"))
 
@@ -133,7 +139,9 @@
        [:p 123]]]]
 
     ;; Var consts
-    [c/doctype-html5 [:div "foo" c/nbsp "bar"]]))
+    [c/doctype-html5 [:div "foo" c/nbsp "bar"]]
+    [:div example-escape]
+    [:div example-raw]))
 
 (deftest test-compile-full-compaction
   (are [node] (let [ret (cc/compile node)]
@@ -151,7 +159,7 @@
     true
     #uuid "00000000-0000-0000-0000-000000000000"
     java.lang.String
-   
+    
     [:div]
     [:div#foo.bar "123"]
     [:div {:foo "bar"} "123"]
@@ -171,7 +179,12 @@
     [:div [:p "foo"] (example-elem-macro-nested "123") [:p "bar"]]
 
     ;; Var consts
+    [:div example-constant]
     [:div {:foo example-constant}]
+    [:div example-escape]
+    [:div {:foo example-escape}]
+    [:div example-raw]
+    [:div {:foo example-raw}]
     [c/doctype-html5 [:div "foo" c/nbsp "bar"]]))
 
 (deftest test-compile-node-full-compaction

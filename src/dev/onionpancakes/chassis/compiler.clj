@@ -205,6 +205,12 @@
   (constant? [_] true)
   (evaluated? [_] true)
   (resolved [this] this)
+  dev.onionpancakes.chassis.core.EscapeString
+  (attrs? [_] false)
+  (not-attrs? [_] true)
+  (constant? [_] true)
+  (evaluated? [_] true)
+  (resolved [this] this)
   dev.onionpancakes.chassis.core.RawString
   (attrs? [_] false)
   (not-attrs? [_] true)
